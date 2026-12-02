@@ -48,7 +48,10 @@
 #     librewolf
 #   ];
 
-  programs.steam.enable = true;
+  programs.steam = {
+    enable = true;
+    protontricks.enable = true;
+  };
 
   services = {
     displayManager.plasma-login-manager.enable = true;

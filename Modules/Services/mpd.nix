@@ -36,6 +36,7 @@ in
   config = lib.mkIf cfg.enable {
     systemd.tmpfiles.rules = lib.optionals cfg.enable [
       "d ${cfg.dataDir} 0755 mpd mpd -"
+      "d ${cfg.dataDir}/playlists 0755 mpd mpd -"
     ];
     services.mpd = {
       enable = true;
