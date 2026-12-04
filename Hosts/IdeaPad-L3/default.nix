@@ -63,6 +63,11 @@
 
   omelette = {
     containers = {
+      ## Jellyfin Plugins Must Be Added Manually ##
+      # - https://github.com/n00bcodr/Jellyfin-Enhanced
+      # - https://github.com/jyourstone/jellyfin-smartlists-plugin
+      # - https://github.com/vosmiic/jellyfin-ani-sync
+      ## Jellyfin Plugins Must Be Added Manually ##
       jellyfin = {
         enable = true;
         cacheDir = "/cache/jellyfin/cache";
@@ -109,6 +114,7 @@
         mounts = [
           "/media/static/qbittorrent"
           "/cache/qbittorrent/incomplete"
+          "/media/backups/qbittorrent/dot-torrents"
         ];
         webPort = 1284;
       };
