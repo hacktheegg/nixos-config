@@ -62,6 +62,45 @@ in
             profileDir = "${mountpoint}/profile";
             openFirewall = true;
             webuiPort = cfg.webPort;
+            serverConfig = {
+              BitTorrent = {
+                MergeTrackersEnabled = true;
+                Session = {
+                  AddExtensionToIncompleteFiles = true;
+                  AddTorrentStopped = true;
+                  AddTrackersFromURLEnabled = true;
+                  AdditionalTrackersURL = "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all_udp.txt";
+                  AlternativeGlobalDLSpeedLimit = 8192;
+                  AlternativeGlobalUPSpeedLimit = 1024;
+                  ChokingAlgorithm = "RateBased";
+                  DisableAutoTMMByDefault = false;
+                  DisableAutoTMMTriggers = {
+                    CategorySavePathChanged = false;
+                    DefaultSavePathChanged = false;
+                  };
+                  FinishedTorrentExportDirectory = "/media/backups/qbittorrent/dot-torrents";
+                  GlobalDLSpeedLimit = 1024;
+                  GlobalMaxSeedingMinutes = 129600;
+                  GlobalUPSpeedLimit = 4096;
+                  Preallocation = true;
+                  QueueingSystemEnabled = false;
+                  ReannounceWhenAddressChanged = true;
+                  SeedChokingAlgorithm = "RoundRobin";
+                  SuggestMode = true;
+                  TempPath = "/cache/qbittorrent/incomplete";
+                  TempPathEnabled = true;
+                  TorrentContentLayout = "Subfolder";
+                  TorrentStopCondition = "MetadataReceived";
+                  UseCategoryPathsInManualMode = true;
+                };
+              };
+              Core = {
+                AutoDeleteAddedTorrentFile = "Never";
+              };
+              Preferences = {
+                Advanced.RecheckOnCompletion = true;
+              };
+            };
           };
         };
       };
