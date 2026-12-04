@@ -264,7 +264,7 @@
   users.users = {
     hacktheegg = {
       isNormalUser = true;
-      extraGroups = [ "wheel" "video" ]; # Enable ‘sudo’ for the user.
+      extraGroups = [ "wheel" "video" "audio" ]; # Enable ‘sudo’ for the user.
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXh6RiiBaXYWLo69xZS7c9d3DriJI4dVaj/fVlfNWJi nixos host key"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG3G3MXV0lULAAMHHR5vj8rOD+9mc/jAuvbbKOQ/jTrH agenix recovery"
