@@ -251,8 +251,9 @@
     bluetui
     mpv
     wiremix
-    cgminer
+#     cgminer
     waypipe
+    alsa-utils
   ];
 
   time.timeZone = "Australia/NSW";
