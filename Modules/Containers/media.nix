@@ -62,6 +62,21 @@ in
         description = "Web port for Lidarr.";
       };
     };
+    seerr = {
+      enable = lib.mkEnableOption "Seerr";
+      configDir = lib.mkOption {
+        type = lib.types.str;
+        #       default = false;
+        example = "/var/lib/seerr";
+        description = "Directory for Seerr Data.";
+      };
+      webPort = lib.mkOption {
+        type = lib.types.addCheck lib.types.int (x: x >= 0 && x <= 65535);
+        default = 5055;
+        example = 8080;
+        description = "Web port for Seerr.";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -74,6 +89,9 @@ in
       ]
       ++ lib.optionals cfg.lidarr.enable [
         "d ${cfg.lidarr.dataDir} 0755 root root -"
+      ]
+      ++ lib.optionals cfg.seerr.enable [
+        "d ${cfg.seerr.configDir} 0755 root root -"
       ];
     containers.media = {
       autoStart = true;
@@ -92,6 +110,11 @@ in
           hostPath = cfg.lidarr.dataDir;
           isReadOnly = false;
           mountPoint = "${servarrData}/lidarr/data";
+        };
+        seerrConfigDir = lib.mkIf cfg.seerr.enable {
+          hostPath = cfg.seerr.configDir;
+          isReadOnly = false;
+          mountPoint = "${servarrData}/seerr/data";
         };
       }
       // lib.listToAttrs (
@@ -126,18 +149,24 @@ in
             openFirewall = true;
             settings.server.port = cfg.lidarr.webPort;
           };
+          seerr = lib.mkIf cfg.seerr.enable {
+            enable = true;
+            configDir = cfg.seerr.configDir;
+            openFirewall = true;
+            port = cfg.seerr.webPort;
+          };
         };
       };
     };
-    networking.firewall.allowedTCPPorts =
-      lib.optionals cfg.radarr.enable [
-        cfg.radarr.webPort
-      ]
-      ++ lib.optionals cfg.sonarr.enable [
-        cfg.sonarr.webPort
-      ]
-      ++ lib.optionals cfg.lidarr.enable [
-        cfg.lidarr.webPort
-      ];
+#     networking.firewall.allowedTCPPorts =
+#       lib.optionals cfg.radarr.enable [
+#         cfg.radarr.webPort
+#       ]
+#       ++ lib.optionals cfg.sonarr.enable [
+#         cfg.sonarr.webPort
+#       ]
+#       ++ lib.optionals cfg.lidarr.enable [
+#         cfg.lidarr.webPort
+#       ];
   };
 }

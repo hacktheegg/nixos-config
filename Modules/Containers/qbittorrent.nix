@@ -105,8 +105,8 @@ in
         };
       };
     };
-    networking.firewall.allowedTCPPorts = [
-      cfg.webPort
-    ];
+#     networking.firewall.allowedTCPPorts = [
+#       cfg.webPort
+#     ];
   };
 }

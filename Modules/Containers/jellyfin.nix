@@ -81,11 +81,13 @@ in
           dataDir = "${mountpoint}/data";
           openFirewall = true;
         };
+        services.resolved.enable = true;
+        networking.useHostResolvConf = false;
       };
     };
-    networking.firewall.allowedTCPPorts = [
-      8080
-      8096
-    ];
+#     networking.firewall.allowedTCPPorts = [
+#       8080
+#       8096
+#     ];
   };
 }

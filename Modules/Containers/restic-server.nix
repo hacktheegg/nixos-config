@@ -59,8 +59,8 @@ in
         };
       };
     };
-    networking.firewall.allowedTCPPorts = [
-      cfg.port
-    ];
+#     networking.firewall.allowedTCPPorts = [
+#       cfg.port
+#     ];
   };
 }

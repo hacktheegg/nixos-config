@@ -100,6 +100,11 @@
           dataDir = "/cache/servarr/lidarr/data";
           webPort = 8686;
         };
+        seerr = {
+          enable = true;
+          configDir = "/cache/servarr/seerr/data";
+          webPort = 5055;
+        };
       };
       reverse-proxy = {
         enable = true;
@@ -137,8 +142,20 @@
   };
 
   networking.firewall.allowedTCPPorts = [
-    2859
-    6942
+    8080 # jellyfin https
+    8096 # jellyfin
+
+    7878 # radarr
+    8989 # sonarr
+    8686 # lidarr
+    5055 # seerr
+
+    1284 # qbittorrent
+
+    3967 # restic-server
+
+    2859 # mpd
+    6942 # mpd stream
   ];
 
 
