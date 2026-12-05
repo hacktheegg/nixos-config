@@ -5,7 +5,7 @@
   # latest commit of the stable channel and `nix-prefetch-url --unpack`
   # to compute its sha256 hash.
   nixpkgs = builtins.fetchTarball {
-    url = "https://releases.nixos.org/nixos/26.05/nixos-26.05.14630.f68407657ad2/nixexprs.tar.xz";
+    url = "https://releases.nixos.org/nixos/26.11/nixos-26.11.937.dd3cfcafd316/nixexprs.tar.zst";
     sha256 = "sha256:12iy4df7fkbsm9zbji29d7xhi4jpdqcsqhw11c0vbm7hcbi2kg3f";
   };
   agenix = builtins.fetchTarball {

@@ -56,10 +56,12 @@
   time.timeZone = "Australia/NSW";
   i18n.defaultLocale = "en_AU.UTF-8";
 
+  programs.vlc.enable = true;
+
   environment.systemPackages = with pkgs; [
     alacritty
     foot
-    vlc
+#     vlc
     mpv
     librewolf
     chromium
