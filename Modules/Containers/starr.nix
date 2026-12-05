@@ -160,13 +160,16 @@ in
         users.users.seerr = {
           isSystemUser = true;
           group = "seerr";
-          home = "/mount/starr/seerr/data";
+          home = "${servarrData}/seerr/data";
           createHome = false;
         };
         systemd.services.seerr.serviceConfig = {
           DynamicUser = lib.mkForce false;
           User = "seerr";
           Group = "seerr";
+          ReadWritePaths = [
+            "${servarrData}/seerr/data"
+          ];
         };
       };
     };
