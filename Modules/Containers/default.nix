@@ -3,7 +3,7 @@
 
   imports = [
     ./jellyfin.nix
-    ./media.nix
+    ./starr.nix
     ./qbittorrent.nix
     ./restic-server.nix
     ./reverse-proxy.nix

@@ -80,7 +80,7 @@
           "/media/static/jellyfin/Shows"
         ];
       };
-      media = {
+      starr = {
         enable = true;
         mounts = [
           "/media/static"
@@ -271,6 +271,10 @@
 #     cgminer
     waypipe
     alsa-utils
+
+    yt-dlp
+    # mpv --vo=drm --audio-device='alsa/hdmi:CARD=PCH,DEV=0' --playlist=./mpv-playlist-shuffled.txt
+    coreutils-prefixed
   ];
 
   time.timeZone = "Australia/NSW";

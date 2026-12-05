@@ -1,7 +1,7 @@
 {
   # Pinned Nixpkgs archive
   #
-  # Use `curl -I https://channels.nixos.org/nixos-26.05` to get the
+  # Use `curl -I https://channels.nixos.org/nixos-26.11` to get the
   # latest commit of the stable channel and `nix-prefetch-url --unpack`
   # to compute its sha256 hash.
   nixpkgs = builtins.fetchTarball {

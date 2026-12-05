@@ -1,13 +1,13 @@
 { config, lib, ... }:
 
 let
-  cfg = config.omelette.containers.media;
+  cfg = config.omelette.containers.starr;
   #   mountpoint = "/mount";
   servarrData = "/mount/servarr";
 in
 {
-  options.omelette.containers.media = {
-    enable = lib.mkEnableOption "Media Container";
+  options.omelette.containers.starr = {
+    enable = lib.mkEnableOption "*arr Container";
     mounts = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       #       default = false;
@@ -151,7 +151,7 @@ in
           };
           seerr = lib.mkIf cfg.seerr.enable {
             enable = true;
-            configDir = cfg.seerr.configDir;
+            configDir = "${servarrData}/seerr/data";
             openFirewall = true;
             port = cfg.seerr.webPort;
           };
