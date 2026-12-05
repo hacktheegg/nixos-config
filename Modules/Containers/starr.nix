@@ -156,7 +156,7 @@ in
             port = cfg.seerr.webPort;
           };
         };
-        systemd.services.seerr.serviceConfig.DynamicUser = lib.mkIf cfg.seerr.enable false;
+        systemd.services.seerr.serviceConfig.DynamicUser = lib.mkIf cfg.seerr.enable ( lib.mkForce false );
       };
     };
 #     networking.firewall.allowedTCPPorts =
