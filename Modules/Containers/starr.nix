@@ -156,7 +156,14 @@ in
             port = cfg.seerr.webPort;
           };
         };
-        systemd.services.seerr.serviceConfig.DynamicUser = lib.mkIf cfg.seerr.enable ( lib.mkForce false );
+        users.groups.seerr = {};
+        users.users.seerr = {
+          isSystemUser = true;
+          group = "seerr";
+          home = "/mount/starr/seerr/data";
+          createHome = false;
+        };
+#         systemd.services.seerr.serviceConfig.DynamicUser = lib.mkIf cfg.seerr.enable ( lib.mkForce false );
       };
     };
 #     networking.firewall.allowedTCPPorts =
