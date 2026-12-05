@@ -163,7 +163,11 @@ in
           home = "/mount/starr/seerr/data";
           createHome = false;
         };
-#         systemd.services.seerr.serviceConfig.DynamicUser = lib.mkIf cfg.seerr.enable ( lib.mkForce false );
+        systemd.services.seerr.serviceConfig = {
+          DynamicUser = lib.mkForce false;
+          User = "seerr";
+          Group = "seerr";
+        };
       };
     };
 #     networking.firewall.allowedTCPPorts =
