@@ -171,6 +171,9 @@ in
             "${servarrData}/seerr/data"
           ];
         };
+
+        services.resolved.enable = true;
+        networking.useHostResolvConf = false;
       };
     };
 #     networking.firewall.allowedTCPPorts =
