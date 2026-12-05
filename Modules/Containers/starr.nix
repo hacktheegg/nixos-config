@@ -3,7 +3,7 @@
 let
   cfg = config.omelette.containers.starr;
   #   mountpoint = "/mount";
-  servarrData = "/mount/servarr";
+  servarrData = "/mount/starr";
 in
 {
   options.omelette.containers.starr = {
@@ -93,7 +93,7 @@ in
       ++ lib.optionals cfg.seerr.enable [
         "d ${cfg.seerr.configDir} 0755 root root -"
       ];
-    containers.media = {
+    containers.starr = {
       autoStart = true;
       bindMounts = {
         radarrDataDir = lib.mkIf cfg.radarr.enable {
@@ -156,6 +156,7 @@ in
             port = cfg.seerr.webPort;
           };
         };
+        systemd.services.seerr.serviceConfig.DynamicUser = lib.mkIf cfg.seerr.enable false;
       };
     };
 #     networking.firewall.allowedTCPPorts =
