@@ -103,6 +103,8 @@ in
             };
           };
         };
+        services.resolved.enable = true;
+        networking.useHostResolvConf = false;
       };
     };
 #     networking.firewall.allowedTCPPorts = [
