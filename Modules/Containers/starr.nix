@@ -9,7 +9,7 @@ let
     isSystemUser = true;
     group = "starr";
     createHome = false;
-    uid = userID;
+    uid = lib.mkForce userID;
     home = dataPath;
   };
   mkServiceConfig = dataPath: user: {
