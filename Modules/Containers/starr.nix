@@ -160,10 +160,10 @@ in
         };
 
         systemd.services = {
-          radarr = lib.mkIf cfg.radarr.enable ( mkServiceConfig cfg.radarr.dataDir "radarr" );
-          sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceConfig cfg.sonarr.dataDir "sonarr" );
-          lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceConfig cfg.lidarr.dataDir "lidarr" );
-          seerr  = lib.mkIf cfg.seerr.enable ( mkServiceConfig cfg.seerr.configDir "seerr" );
+          radarr.serviceConfig = lib.mkIf cfg.radarr.enable ( mkServiceConfig cfg.radarr.dataDir "radarr" );
+          sonarr.serviceConfig = lib.mkIf cfg.sonarr.enable ( mkServiceConfig cfg.sonarr.dataDir "sonarr" );
+          lidarr.serviceConfig = lib.mkIf cfg.lidarr.enable ( mkServiceConfig cfg.lidarr.dataDir "lidarr" );
+          seerr.serviceConfig = lib.mkIf cfg.seerr.enable ( mkServiceConfig cfg.seerr.configDir "seerr" );
         };
 
         services.radarr = lib.mkIf cfg.radarr.enable {
