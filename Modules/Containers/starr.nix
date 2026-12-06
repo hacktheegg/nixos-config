@@ -4,6 +4,20 @@ let
   cfg = config.omelette.containers.starr;
   #   mountpoint = "/mount";
   servarrData = "/mount/starr";
+
+  mkServiceUser = dataPath: userID: {
+    isSystemUser = true;
+    group = "starr";
+    createHome = false;
+    uid = userID;
+    home = dataPath;
+  };
+  mkServiceConfig = dataPath: user: {
+    User = user;
+    Group = "starr";
+    ReadWritePaths = cfg.mounts ++ [ dataPath ];
+    UMask = "0002";
+  };
 in
 {
   options.omelette.containers.starr = {
@@ -16,6 +30,12 @@ in
         "/mnt/Shows"
       ];
       description = "List of Custom Mounts";
+    };
+    GroupID = lib.mkOption {
+      type = lib.types.int;
+      #       default = false;
+      example = 990;
+      description = "Starr group GID";
     };
     radarr = {
       enable = lib.mkEnableOption "Radarr";
@@ -82,19 +102,20 @@ in
   config = lib.mkIf cfg.enable {
     systemd.tmpfiles.rules =
       lib.optionals cfg.radarr.enable [
-        "d ${cfg.radarr.dataDir} 0755 root root -"
+        "d ${cfg.radarr.dataDir} 0775 root starr -"
       ]
       ++ lib.optionals cfg.sonarr.enable [
-        "d ${cfg.sonarr.dataDir} 0755 root root -"
+        "d ${cfg.sonarr.dataDir} 0775 root starr -"
       ]
       ++ lib.optionals cfg.lidarr.enable [
-        "d ${cfg.lidarr.dataDir} 0755 root root -"
+        "d ${cfg.lidarr.dataDir} 0775 root starr -"
       ]
       ++ lib.optionals cfg.seerr.enable [
-        "d ${cfg.seerr.configDir} 0755 root root -"
+        "d ${cfg.seerr.configDir} 0775 root starr -"
       ];
     containers.starr = {
       autoStart = true;
+      privateUsers = false;
       bindMounts = {
         radarrDataDir = lib.mkIf cfg.radarr.enable {
           hostPath = cfg.radarr.dataDir;
@@ -130,61 +151,49 @@ in
 
       config = { ... }: {
         system.stateVersion = "25.11";
-        services = {
-          radarr = lib.mkIf cfg.radarr.enable {
-            enable = true;
-            dataDir = "${servarrData}/radarr/data";
-            openFirewall = true;
-            settings.server.port = cfg.radarr.webPort;
-          };
-          sonarr = lib.mkIf cfg.sonarr.enable {
-            enable = true;
-            dataDir = "${servarrData}/sonarr/data";
-            openFirewall = true;
-            settings.server.port = cfg.sonarr.webPort;
-          };
-          lidarr = lib.mkIf cfg.lidarr.enable {
-            enable = true;
-            dataDir = "${servarrData}/lidarr/data";
-            openFirewall = true;
-            settings.server.port = cfg.lidarr.webPort;
-          };
-          seerr = lib.mkIf cfg.seerr.enable {
-            enable = true;
-            configDir = "${servarrData}/seerr/data";
-            openFirewall = true;
-            port = cfg.seerr.webPort;
-          };
+
+        users.users = {
+          radarr = lib.mkIf cfg.radarr.enable mkServiceUser cfg.radarr.dataDir 991;
+          sonarr = lib.mkIf cfg.sonarr.enable mkServiceUser cfg.sonarr.dataDir 992;
+          lidarr = lib.mkIf cfg.lidarr.enable mkServiceUser cfg.lidarr.dataDir 993;
+          seerr = lib.mkIf cfg.seerr.enable mkServiceUser cfg.seerr.configDir 994;
         };
-        users.groups.seerr = {};
-        users.users.seerr = {
-          isSystemUser = true;
-          group = "seerr";
-          home = "${servarrData}/seerr/data";
-          createHome = false;
+
+        systemd.services = {
+          radarr = lib.mkIf cfg.radarr.enable mkServiceConfig cfg.radarr.dataDir "radarr";
+          sonarr = lib.mkIf cfg.sonarr.enable mkServiceConfig cfg.sonarr.dataDir "sonarr";
+          lidarr = lib.mkIf cfg.lidarr.enable mkServiceConfig cfg.lidarr.dataDir "lidarr";
+          seerr  = lib.mkIf cfg.seerr.enable mkServiceConfig cfg.seerr.configDir "seerr";
         };
-        systemd.services.seerr.serviceConfig = {
-          DynamicUser = lib.mkForce false;
-          User = "seerr";
-          Group = "seerr";
-          ReadWritePaths = [
-            "${servarrData}/seerr/data"
-          ];
+
+        services.radarr = lib.mkIf cfg.radarr.enable {
+          enable = true;
+          dataDir = "${servarrData}/radarr/data";
+          openFirewall = true;
+          settings.server.port = cfg.radarr.webPort;
+        };
+        services.sonarr = lib.mkIf cfg.sonarr.enable {
+          enable = true;
+          dataDir = "${servarrData}/sonarr/data";
+          openFirewall = true;
+          settings.server.port = cfg.sonarr.webPort;
+        };
+        services.lidarr = lib.mkIf cfg.lidarr.enable {
+          enable = true;
+          dataDir = "${servarrData}/lidarr/data";
+          openFirewall = true;
+          settings.server.port = cfg.lidarr.webPort;
+        };
+        services.seerr = lib.mkIf cfg.seerr.enable {
+          enable = true;
+          configDir = "${servarrData}/seerr/data";
+          openFirewall = true;
+          port = cfg.seerr.webPort;
         };
 
         services.resolved.enable = true;
         networking.useHostResolvConf = false;
       };
     };
-#     networking.firewall.allowedTCPPorts =
-#       lib.optionals cfg.radarr.enable [
-#         cfg.radarr.webPort
-#       ]
-#       ++ lib.optionals cfg.sonarr.enable [
-#         cfg.sonarr.webPort
-#       ]
-#       ++ lib.optionals cfg.lidarr.enable [
-#         cfg.lidarr.webPort
-#       ];
   };
 }

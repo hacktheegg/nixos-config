@@ -85,6 +85,7 @@
         mounts = [
           "/media/static"
         ];
+        GroupID = 990;
         radarr = {
           enable = true;
           dataDir = "/cache/servarr/radarr/data";
