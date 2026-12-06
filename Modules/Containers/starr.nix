@@ -117,7 +117,7 @@ in
     users.groups.starr.gid = cfg.GroupID;
     containers.starr = {
       autoStart = true;
-      privateUsers = false;
+      privateUsers = "no";
       bindMounts = {
         radarrDataDir = lib.mkIf cfg.radarr.enable {
           hostPath = cfg.radarr.dataDir;
