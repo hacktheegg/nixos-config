@@ -32,7 +32,7 @@ in
 
   config = lib.mkIf cfg.enable {
     systemd.tmpfiles.rules = lib.optionals cfg.enable [
-      "d ${cfg.profileDir} 0755 root root -"
+      "d ${cfg.profileDir} 0755 qbittorrent qbittorrent -"
     ];
     containers.qbittorrent = {
       autoStart = true;
