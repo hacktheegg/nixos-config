@@ -155,17 +155,17 @@ in
         system.stateVersion = "25.11";
 
         users.users = {
-          radarr = lib.mkIf cfg.radarr.enable ( mkServiceUser cfg.radarr.dataDir 991 );
-          sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceUser cfg.sonarr.dataDir 992 );
-          lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceUser cfg.lidarr.dataDir 993 );
-          seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser cfg.seerr.configDir 994 );
+          radarr = lib.mkIf cfg.radarr.enable ( mkServiceUser "${servarrData}/radarr/data" 991 );
+          sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceUser "${servarrData}/sonarr/data" 992 );
+          lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceUser "${servarrData}/radarr/data" 993 );
+          seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser "${servarrData}/radarr/data" 994 );
         };
 
         systemd.services = {
-          radarr.serviceConfig = lib.mkIf cfg.radarr.enable ( mkServiceConfig cfg.radarr.dataDir "radarr" );
-          sonarr.serviceConfig = lib.mkIf cfg.sonarr.enable ( mkServiceConfig cfg.sonarr.dataDir "sonarr" );
-          lidarr.serviceConfig = lib.mkIf cfg.lidarr.enable ( mkServiceConfig cfg.lidarr.dataDir "lidarr" );
-          seerr.serviceConfig = lib.mkIf cfg.seerr.enable ( mkServiceConfig cfg.seerr.configDir "seerr" );
+          radarr.serviceConfig = lib.mkIf cfg.radarr.enable ( mkServiceConfig "${servarrData}/radarr/data" "radarr" );
+          sonarr.serviceConfig = lib.mkIf cfg.sonarr.enable ( mkServiceConfig "${servarrData}/sonarr/data" "sonarr" );
+          lidarr.serviceConfig = lib.mkIf cfg.lidarr.enable ( mkServiceConfig "${servarrData}/radarr/data" "lidarr" );
+          seerr.serviceConfig = lib.mkIf cfg.seerr.enable ( mkServiceConfig "${servarrData}/radarr/data" "seerr" );
         };
 
         services.radarr = lib.mkIf cfg.radarr.enable {
