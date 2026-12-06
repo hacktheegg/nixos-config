@@ -180,8 +180,8 @@ in
           radarr = lib.mkIf cfg.radarr.enable ( mkServiceUser "${servarrData}/radarr/data" 991 );
           sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceUser "${servarrData}/sonarr/data" 992 );
           lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceUser "${servarrData}/lidarr/data" 993 );
-          prowlarr = lib.mkIf cfg.prowlarr.enable ( mkServiceUser "${servarrData}/prowlarr/data" 993 );
-          seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser "${servarrData}/seerr/data" 994 );
+          prowlarr = lib.mkIf cfg.prowlarr.enable ( mkServiceUser "${servarrData}/prowlarr/data" 994 );
+          seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser "${servarrData}/seerr/data" 995 );
         };
 
         systemd.services = {
