@@ -159,15 +159,15 @@ in
         users.users = {
           radarr = lib.mkIf cfg.radarr.enable ( mkServiceUser "${servarrData}/radarr/data" 991 );
           sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceUser "${servarrData}/sonarr/data" 992 );
-          lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceUser "${servarrData}/radarr/data" 993 );
-          seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser "${servarrData}/radarr/data" 994 );
+          lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceUser "${servarrData}/lidarr/data" 993 );
+          seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser "${servarrData}/seerr/data" 994 );
         };
 
         systemd.services = {
           radarr.serviceConfig = lib.mkIf cfg.radarr.enable ( mkServiceConfig "${servarrData}/radarr/data" "radarr" );
           sonarr.serviceConfig = lib.mkIf cfg.sonarr.enable ( mkServiceConfig "${servarrData}/sonarr/data" "sonarr" );
-          lidarr.serviceConfig = lib.mkIf cfg.lidarr.enable ( mkServiceConfig "${servarrData}/radarr/data" "lidarr" );
-          seerr.serviceConfig = lib.mkIf cfg.seerr.enable ( mkServiceConfig "${servarrData}/radarr/data" "seerr" );
+          lidarr.serviceConfig = lib.mkIf cfg.lidarr.enable ( mkServiceConfig "${servarrData}/lidarr/data" "lidarr" );
+          seerr.serviceConfig = lib.mkIf cfg.seerr.enable ( mkServiceConfig "${servarrData}/seerr/data" "seerr" );
         };
 
         services.radarr = lib.mkIf cfg.radarr.enable {
