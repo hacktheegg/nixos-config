@@ -14,10 +14,10 @@ let
   };
   mkServiceConfig = dataPath: user: {
     User = user;
-    Group = "starr";
+    Group = lib.mkForce "starr";
     ReadWritePaths = cfg.mounts ++ [ dataPath ];
     UMask = "0002";
-    DynamicUser = false;
+    DynamicUser = lib.mkForce false;
   };
 in
 {
