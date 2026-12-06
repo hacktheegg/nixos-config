@@ -101,6 +101,11 @@
           dataDir = "/cache/servarr/lidarr/data";
           webPort = 8686;
         };
+        prowlarr = {
+          enable = true;
+          dataDir = "/cache/servarr/prowlarr/data";
+          webPort = 9696;
+        };
         seerr = {
           enable = true;
           configDir = "/cache/servarr/seerr/data";
@@ -149,6 +154,7 @@
     7878 # radarr
     8989 # sonarr
     8686 # lidarr
+    9696 # prowlarr
     5055 # seerr
 
     1284 # qbittorrent

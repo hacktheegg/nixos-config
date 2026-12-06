@@ -83,6 +83,21 @@ in
         description = "Web port for Lidarr.";
       };
     };
+    prowlarr = {
+      enable = lib.mkEnableOption "Prowlarr";
+      dataDir = lib.mkOption {
+        type = lib.types.str;
+        #       default = false;
+        example = "/var/lib/prowlarr";
+        description = "Directory for Prowlarr Data.";
+      };
+      webPort = lib.mkOption {
+        type = lib.types.addCheck lib.types.int (x: x >= 0 && x <= 65535);
+        default = 9696;
+        example = 8080;
+        description = "Web port for Prowlarr.";
+      };
+    };
     seerr = {
       enable = lib.mkEnableOption "Seerr";
       configDir = lib.mkOption {
@@ -134,6 +149,11 @@ in
           isReadOnly = false;
           mountPoint = "${servarrData}/lidarr/data";
         };
+        prowlarrDataDir = lib.mkIf cfg.prowlarr.enable {
+          hostPath = cfg.prowlarr.dataDir;
+          isReadOnly = false;
+          mountPoint = "${servarrData}/prowlarr/data";
+        };
         seerrConfigDir = lib.mkIf cfg.seerr.enable {
           hostPath = cfg.seerr.configDir;
           isReadOnly = false;
@@ -160,6 +180,7 @@ in
           radarr = lib.mkIf cfg.radarr.enable ( mkServiceUser "${servarrData}/radarr/data" 991 );
           sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceUser "${servarrData}/sonarr/data" 992 );
           lidarr = lib.mkIf cfg.lidarr.enable ( mkServiceUser "${servarrData}/lidarr/data" 993 );
+          prowlarr = lib.mkIf cfg.prowlarr.enable ( mkServiceUser "${servarrData}/prowlarr/data" 993 );
           seerr = lib.mkIf cfg.seerr.enable ( mkServiceUser "${servarrData}/seerr/data" 994 );
         };
 
@@ -167,6 +188,7 @@ in
           radarr.serviceConfig = lib.mkIf cfg.radarr.enable ( mkServiceConfig "${servarrData}/radarr/data" "radarr" );
           sonarr.serviceConfig = lib.mkIf cfg.sonarr.enable ( mkServiceConfig "${servarrData}/sonarr/data" "sonarr" );
           lidarr.serviceConfig = lib.mkIf cfg.lidarr.enable ( mkServiceConfig "${servarrData}/lidarr/data" "lidarr" );
+          prowlarr.serviceConfig = lib.mkIf cfg.prowlarr.enable ( mkServiceConfig "${servarrData}/prowlarr/data" "prowlarr" );
           seerr.serviceConfig = lib.mkIf cfg.seerr.enable ( mkServiceConfig "${servarrData}/seerr/data" "seerr" );
         };
 
@@ -187,6 +209,12 @@ in
           dataDir = "${servarrData}/lidarr/data";
           openFirewall = true;
           settings.server.port = cfg.lidarr.webPort;
+        };
+        services.prowlarr = lib.mkIf cfg.prowlarr.enable {
+          enable = true;
+          dataDir = "${servarrData}/prowlarr/data";
+          openFirewall = true;
+          settings.server.port = cfg.prowlarr.webPort;
         };
         services.seerr = lib.mkIf cfg.seerr.enable {
           enable = true;
