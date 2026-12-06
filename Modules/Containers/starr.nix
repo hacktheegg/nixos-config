@@ -113,6 +113,7 @@ in
       ++ lib.optionals cfg.seerr.enable [
         "d ${cfg.seerr.configDir} 0775 root starr -"
       ];
+    users.groups.starr = {};
     containers.starr = {
       autoStart = true;
       privateUsers = false;
