@@ -10,7 +10,7 @@ let
     group = lib.mkForce "starr";
     createHome = false;
     uid = lib.mkForce userID;
-    home = dataPath;
+    home = lib.mkForce dataPath;
   };
   mkServiceConfig = dataPath: user: {
     User = user;
