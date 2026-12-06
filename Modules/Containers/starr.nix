@@ -16,7 +16,7 @@ let
     User = user;
     Group = lib.mkForce "starr";
     ReadWritePaths = cfg.mounts ++ [ dataPath ];
-    UMask = "0002";
+    UMask = lib.mkForce "0002";
     DynamicUser = lib.mkForce false;
   };
 in
