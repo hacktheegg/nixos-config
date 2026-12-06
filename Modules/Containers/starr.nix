@@ -126,6 +126,9 @@ in
       ++ lib.optionals cfg.lidarr.enable [
         "d ${cfg.lidarr.dataDir} 0775 root starr -"
       ]
+      ++ lib.optionals cfg.prowlarr.enable [
+        "d ${cfg.prowlarr.dataDir} 0775 root starr -"
+      ]
       ++ lib.optionals cfg.seerr.enable [
         "d ${cfg.seerr.configDir} 0775 root starr -"
       ];
