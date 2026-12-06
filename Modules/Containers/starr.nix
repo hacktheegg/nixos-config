@@ -17,6 +17,7 @@ let
     Group = "starr";
     ReadWritePaths = cfg.mounts ++ [ dataPath ];
     UMask = "0002";
+    DynamicUser = false;
   };
 in
 {
