@@ -154,6 +154,8 @@ in
       config = { ... }: {
         system.stateVersion = "25.11";
 
+        users.groups.starr.gid = cfg.GroupID;
+
         users.users = {
           radarr = lib.mkIf cfg.radarr.enable ( mkServiceUser "${servarrData}/radarr/data" 991 );
           sonarr = lib.mkIf cfg.sonarr.enable ( mkServiceUser "${servarrData}/sonarr/data" 992 );
