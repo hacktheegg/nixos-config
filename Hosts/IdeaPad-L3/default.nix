@@ -159,6 +159,7 @@
     8989 # sonarr
     8686 # lidarr
     9696 # prowlarr
+    8191 # flaresolverr
     5055 # seerr
 
     1284 # qbittorrent
