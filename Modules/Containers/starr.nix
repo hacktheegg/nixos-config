@@ -231,7 +231,7 @@ in
         services.flaresolverr = lib.mkIf cfg.flaresolverr.enable {
           enable = true;
           openFirewall = true;
-          settings.server.port = cfg.flaresolverr.webPort;
+          settings.server.port = cfg.flaresolverr.port;
         };
         services.seerr = lib.mkIf cfg.seerr.enable {
           enable = true;
