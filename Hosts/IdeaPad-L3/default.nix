@@ -168,6 +168,8 @@
 
     2859 # mpd
     6942 # mpd stream
+
+    3923 # copyparty
   ];
 
 
