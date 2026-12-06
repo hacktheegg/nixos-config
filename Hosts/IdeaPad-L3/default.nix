@@ -88,27 +88,27 @@
         GroupID = 990;
         radarr = {
           enable = true;
-          dataDir = "/cache/servarr/radarr/data";
+          dataDir = "/cache/starr/radarr/data";
           webPort = 7878;
         };
         sonarr = {
           enable = true;
-          dataDir = "/cache/servarr/sonarr/data";
+          dataDir = "/cache/starr/sonarr/data";
           webPort = 8989;
         };
         lidarr = {
           enable = true;
-          dataDir = "/cache/servarr/lidarr/data";
+          dataDir = "/cache/starr/lidarr/data";
           webPort = 8686;
         };
         prowlarr = {
           enable = true;
-          dataDir = "/cache/servarr/prowlarr/data";
+          dataDir = "/cache/starr/prowlarr/data";
           webPort = 9696;
         };
         seerr = {
           enable = true;
-          configDir = "/cache/servarr/seerr/data";
+          configDir = "/cache/starr/seerr/data";
           webPort = 5055;
         };
       };
