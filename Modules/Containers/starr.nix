@@ -7,7 +7,7 @@ let
 
   mkServiceUser = dataPath: userID: {
     isSystemUser = true;
-    group = "starr";
+    group = lib.mkForce "starr";
     createHome = false;
     uid = lib.mkForce userID;
     home = dataPath;
