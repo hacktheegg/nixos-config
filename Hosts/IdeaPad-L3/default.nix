@@ -106,6 +106,10 @@
           dataDir = "/cache/starr/prowlarr/data";
           webPort = 9696;
         };
+        flaresolverr = {
+          enable = true;
+          port = 8191;
+        };
         seerr = {
           enable = true;
           configDir = "/cache/starr/seerr/data";

@@ -98,6 +98,15 @@ in
         description = "Web port for Prowlarr.";
       };
     };
+    flaresolverr = {
+      enable = lib.mkEnableOption "Flaresolverr";
+      port = lib.mkOption {
+        type = lib.types.addCheck lib.types.int (x: x >= 0 && x <= 65535);
+        default = 8191;
+        example = 8080;
+        description = "Port for Flaresolverr.";
+      };
+    };
     seerr = {
       enable = lib.mkEnableOption "Seerr";
       configDir = lib.mkOption {
@@ -218,6 +227,11 @@ in
           dataDir = "${servarrData}/prowlarr/data";
           openFirewall = true;
           settings.server.port = cfg.prowlarr.webPort;
+        };
+        services.flaresolverr = lib.mkIf cfg.flaresolverr.enable {
+          enable = true;
+          openFirewall = true;
+          settings.server.port = cfg.flaresolverr.webPort;
         };
         services.seerr = lib.mkIf cfg.seerr.enable {
           enable = true;
