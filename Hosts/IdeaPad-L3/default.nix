@@ -292,6 +292,8 @@
     yt-dlp
     # mpv --vo=drm --audio-device='alsa/hdmi:CARD=PCH,DEV=0' --playlist=./mpv-playlist-shuffled.txt
     coreutils-prefixed
+
+    pulseaudioFull
   ];
 
   time.timeZone = "Australia/NSW";
