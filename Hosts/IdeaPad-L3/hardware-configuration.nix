@@ -74,6 +74,16 @@
     ];
   };
 
+  fileSystems."/home/hacktheegg" = {
+    device = "/dev/disk/by-uuid/dabb5f8f-3cba-4bf1-8249-d09aa0aecd39";
+    fsType = "btrfs";
+    options = [
+      "subvol=@home"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
   #   fileSystems."/media/static" =
   #     { device = "zmedia/static";
   #       fsType = "zfs";
