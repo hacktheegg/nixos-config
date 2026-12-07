@@ -276,7 +276,14 @@
     pulse.enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    wireplumber.enable = true;
+    wireplumber = {
+      enable = true;
+      extraConfig."10-bluez" = {
+        "monitor.bluez.properties" = {
+          "bluez5.enable-sbc-xq" = true;
+        };
+      };
+    };
   };
 
   security.rtkit.enable = true;
