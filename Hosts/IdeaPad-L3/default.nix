@@ -44,24 +44,27 @@
       jellyfin = {
         isSystemUser = true;
         uid = 2000;
+        name = "jellyfin";
         group = "media";
       };
       starr = {
         isSystemUser = true;
         uid = 2001;
+        name = "starr";
         group = "media";
       };
       qbittorrent = {
         isSystemUser = true;
         uid = 2002;
+        name = "qbittorrent";
         group = "downloads";
         extraGroups = [ "media" ];
       };
     };
 
     groups = {
-      media.gid = 2000;
-      downloads.gid = 2001;
+      media = { gid = 2000; name = "media"; };
+      downloads = { gid = 2001; name = "downloads"; };
     };
   };
 
@@ -106,8 +109,8 @@
       jellyfin = {
         enable = true;
         dataDir = "/cache/jellyfin";
-        user = "jellyfin";
-        group = "media";
+        user = config.users.users.jellyfin;
+        group = config.users.groups.media;
         mounts = [
           "/media/static/jellyfin"
         ];
@@ -115,8 +118,8 @@
       starr = {
         enable = true;
         dataDir = "/cache/starr";
-        user = "starr";
-        group = "media";
+        user = config.users.users.starr;
+        group = config.users.groups.media;
         radarr = { enable = true; port = 7878; };
         sonarr = { enable = true; port = 8989; };
         lidarr = { enable = true; port = 8686; };
@@ -131,8 +134,8 @@
         enable = true;
         dataDir = "/cache/qbittorrent/profile";
         incompleteDir = "/cache/qbittorrent/incomplete";
-        user = "qbittorrent";
-        group = "downloads";
+        user = config.users.users.qbittorrent;
+        group = config.users.groups.downloads;
         webuiPort = 1284;
         torrentingPort = 62656;
         mounts = [

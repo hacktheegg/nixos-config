@@ -40,15 +40,15 @@ in
       description = "Directory for Starr Container.";
     };
     user = lib.mkOption {
-      type = lib.types.str;
+      type = lib.types.attrs;
       #       default = false;
-      example = "starr";
+      #       example = "jellyfin";
       description = "Service User used in the Container";
     };
     group = lib.mkOption {
-      type = lib.types.str;
+      type = lib.types.attrs;
       #       default = false;
-      example = "media";
+      #       example = "media";
       description = "Service Group used in the Container";
     };
     radarr = mkOptionStarr "Radarr" 7878;
@@ -92,81 +92,85 @@ in
 
       config = { ... }: {
         systemd.tmpfiles.rules = lib.optionals cfg.radarr.enable [
-          "d ${mountpoint}/starr/radarr 0755 ${cfg.user} ${cfg.group} -"
+          "d ${mountpoint}/starr/radarr 0755 ${cfg.user.name} ${cfg.group.name} -"
         ] ++ lib.optionals cfg.sonarr.enable [
-          "d ${mountpoint}/starr/sonarr 0755 ${cfg.user} ${cfg.group} -"
+          "d ${mountpoint}/starr/sonarr 0755 ${cfg.user.name} ${cfg.group.name} -"
         ] ++ lib.optionals cfg.lidarr.enable [
-          "d ${mountpoint}/starr/lidarr 0755 ${cfg.user} ${cfg.group} -"
+          "d ${mountpoint}/starr/lidarr 0755 ${cfg.user.name} ${cfg.group.name} -"
         ] ++ lib.optionals cfg.prowlarr.enable [
-          "d ${mountpoint}/starr/prowlarr 0755 ${cfg.user} ${cfg.group} -"
+          "d ${mountpoint}/starr/prowlarr 0755 ${cfg.user.name} ${cfg.group.name} -"
         ] ++ lib.optionals cfg.seerr.enable [
-          "d ${mountpoint}/starr/seerr 0755 ${cfg.user} ${cfg.group} -"
+          "d ${mountpoint}/starr/seerr 0755 ${cfg.user.name} ${cfg.group.name} -"
         ];
+        users = {
+          users.containerUser = cfg.user;
+          groups.containerGroup = cfg.group;
+        };
         system.stateVersion = "25.11";
 
         services = {
           radarr = lib.mkIf cfg.radarr.enable {
             dataDir = "${mountpoint}/starr/radarr";
             enable = true;
-            group = cfg.group;
+            group = cfg.group.name;
             openFirewall = true;
             settings.server.port = cfg.radarr.port;
-            user = cfg.user;
+            user = cfg.user.name;
           };
           sonarr = lib.mkIf cfg.sonarr.enable {
             dataDir = "${mountpoint}/starr/sonarr";
             enable = true;
-            group = cfg.group;
+            group = cfg.group.name;
             openFirewall = true;
             settings.server.port = cfg.sonarr.port;
-            user = cfg.user;
+            user = cfg.user.name;
           };
           lidarr = lib.mkIf cfg.lidarr.enable {
             dataDir = "${mountpoint}/starr/lidarr";
             enable = true;
-            group = cfg.group;
+            group = cfg.group.name;
             openFirewall = true;
             settings.server.port = cfg.lidarr.port;
-            user = cfg.user;
+            user = cfg.user.name;
           };
           prowlarr = lib.mkIf cfg.prowlarr.enable {
             dataDir = "${mountpoint}/starr/prowlarr";
             enable = true;
-#             group = cfg.group;
+#             group = cfg.group.name;
             openFirewall = true;
             settings.server.port = cfg.prowlarr.port;
-#             user = cfg.user;
+#             user = cfg.user.name;
           };
           flaresolverr = lib.mkIf cfg.flaresolverr.enable {
 #             dataDir = "${mountpoint}/starr/flaresolverr";
             enable = true;
-#             group = cfg.group;
+#             group = cfg.group.name;
             openFirewall = true;
             port = cfg.flaresolverr.port;
-#             user = cfg.user;
+#             user = cfg.user.name;
           };
           seerr = lib.mkIf cfg.seerr.enable {
             configDir = "${mountpoint}/starr/seerr";
             enable = true;
-#             group = cfg.group;
+#             group = cfg.group.name;
             openFirewall = true;
             port = cfg.seerr.port;
-#             user = cfg.user;
+#             user = cfg.user.name;
           };
         };
 
         systemd.services = {
           prowlarr.serviceConfig = {
-            User = cfg.user;
-            Group = cfg.group;
+            User = cfg.user.name;
+            Group = cfg.group.name;
           };
           flaresolverr.serviceConfig = {
-            User = cfg.user;
-            Group = cfg.group;
+            User = cfg.user.name;
+            Group = cfg.group.name;
           };
           seerr.serviceConfig = {
-            User = cfg.user;
-            Group = cfg.group;
+            User = cfg.user.name;
+            Group = cfg.group.name;
           };
         };
 

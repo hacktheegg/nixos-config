@@ -20,15 +20,15 @@ in
       description = "Directory for Incomplete Torrents";
     };
     user = lib.mkOption {
-      type = lib.types.str;
+      type = lib.types.attrs;
       #       default = false;
-      example = "starr";
+      #       example = "jellyfin";
       description = "Service User used in the Container";
     };
     group = lib.mkOption {
-      type = lib.types.str;
+      type = lib.types.attrs;
       #       default = false;
-      example = "media";
+      #       example = "media";
       description = "Service Group used in the Container";
     };
     webuiPort = lib.mkOption {
@@ -83,8 +83,12 @@ in
 
       config = { ... }: {
 #         systemd.tmpfiles.rules = [
-#           "d ${mountpoint}/qbittorrent/profile 0755 ${cfg.user} ${cfg.group} -"
+#           "d ${mountpoint}/qbittorrent/profile 0755 ${cfg.user.name} ${cfg.group.name} -"
 #         ];
+        users = {
+          users.containerUser = cfg.user;
+          groups.containerGroup = cfg.group;
+        };
         system.stateVersion = "25.11";
 
         systemd.services.prowlarr.serviceConfig = { UMask = "0002"; };
@@ -92,11 +96,11 @@ in
         services = {
           qbittorrent = {
             enable = true;
-            group = cfg.group;
+            group = cfg.group.name;
             openFirewall = true;
             profileDir = "${mountpoint}/qbittorrent";
             torrentingPort = cfg.torrentingPort;
-            user = cfg.user;
+            user = cfg.user.name;
             webuiPort = cfg.webuiPort;
 
             serverConfig = {
