@@ -30,7 +30,7 @@
     device = "/dev/disk/by-uuid/dabb5f8f-3cba-4bf1-8249-d09aa0aecd39";
     fsType = "btrfs";
     options = [
-      "subvol=@"
+      "subvol=@empty"
       "noatime"
     ];
   };
@@ -60,6 +60,26 @@
     fsType = "btrfs";
     options = [
       "subvol=@snapshots"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+  fileSystems."/keys" = {
+    device = "/dev/disk/by-uuid/dabb5f8f-3cba-4bf1-8249-d09aa0aecd39";
+    fsType = "btrfs";
+    options = [
+      "subvol=@keys"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+  fileSystems."/cache" = {
+    device = "/dev/disk/by-uuid/dabb5f8f-3cba-4bf1-8249-d09aa0aecd39";
+    fsType = "btrfs";
+    options = [
+      "subvol=@cache"
       "compress=zstd"
       "noatime"
     ];

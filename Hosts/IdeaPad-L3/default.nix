@@ -1,15 +1,5 @@
 { pkgs, config, ... }:
 
-# let
-#   ntfyLogin = pkgs.writeShellScript "ntfy-ssh-login" ''
-#     (
-#       ${pkgs.curl}/bin/curl -fsS \
-#         -H "Title: SSH login" \
-#         -d "SSH login: user=$PAM_USER host=$(hostname) from=$PAM_RHOST" \
-#         https://ntfy.example.com/device-logins
-#     ) &
-#   '';
-# in
 {
   imports = [
     ./hardware-configuration.nix
@@ -19,23 +9,6 @@
 
   omelette.boot.efi.enable = true;
 
-  omelette.services.update-alert = {
-    enable = false;
-    url = config.age.secrets.ntfy-url.path;
-    credentials = config.age.secrets.ntfy-creds.path;
-  };
-
-#   age.secrets.ntfy-creds = {
-#     file = ./../Thinkpad-T460/Secrets/ntfy-creds.age;
-#     owner = "nobody";
-#     mode = "0400";
-#   };
-#   age.secrets.ntfy-url = {
-#     file = ./../Thinkpad-T460/Secrets/ntfy-url.age;
-#     owner = "nobody";
-#     mode = "0400";
-#   };
-
   /*
     * 10% Music
     * 45% Movies
@@ -43,16 +16,6 @@
   */
 
   age.secrets = {
-    ntfy-creds = {
-      file = ./../Thinkpad-T460/Secrets/ntfy-creds.age;
-      owner = "nobody";
-      mode = "0400";
-    };
-    ntfy-url = {
-      file = ./../Thinkpad-T460/Secrets/ntfy-url.age;
-      owner = "nobody";
-      mode = "0400";
-    };
     tunnel-token.file = ./Secrets/Tunnel-Token.age;
     restic-htpass = {
       file = ./Secrets/restic-htpass.age;
@@ -60,6 +23,75 @@
       mode = "0444";
     };
   };
+
+  users = {
+    mutableUsers = false;
+    users = {
+      hacktheegg = {
+        isNormalUser = true;
+        extraGroups = [ "wheel" "video" "audio" "networkmanager" ]; # Enable ‘sudo’ for the user.
+        openssh.authorizedKeys.keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXh6RiiBaXYWLo69xZS7c9d3DriJI4dVaj/fVlfNWJi nixos host key"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG3G3MXV0lULAAMHHR5vj8rOD+9mc/jAuvbbKOQ/jTrH agenix recovery"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMIxXWWsubBXn6dBMEImmiiIjuBc3Pfa5U68IFxm0ioa hacktheegg-PRIMARY"
+        ];
+        initialPassword = "abc";
+      };
+      root = {
+        initialPassword = "abc";
+      };
+
+      jellyfin = {
+        isSystemUser = true;
+        uid = 2000;
+        group = "media";
+      };
+      starr = {
+        isSystemUser = true;
+        uid = 2001;
+        group = "media";
+      };
+      qbittorrent = {
+        isSystemUser = true;
+        uid = 2002;
+        group = "downloads";
+        extraGroups = [ "media" ];
+      };
+    };
+
+    groups = {
+      media.gid = 2000;
+      downloads.gid = 2001;
+    };
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /cache/jellyfin    0755 jellyfin    media     -"
+    "d /cache/starr       0755 starr       media     -"
+    "d /cache/qbittorrent 0755 qbittorrent downloads -"
+  ] ++ [
+    "d /media/jellyfin 0755 jellyfin media -"
+  ] ++ [
+    "d /media/static/qbittorrent             0755 qbittorrent downloads -"
+    "d /media/static/qbittorrent/starr-media 2775 qbittorrent media     -"
+  ];
+
+#   systemd.services.media-directory-permissions = {
+#     requires = [ "zfs-mount.service" ];
+#     after = [ "zfs-mount.service" ];
+#
+#     wantedBy = [ "multi-user.target" ];
+#
+#     serviceConfig = {
+#       Type = "oneshot";
+#       RemainAfterExit = true;
+#     };
+#
+#     script = ''
+#       install -d -o root -g media -m 2775 \
+#         /media/static/qbittorrent/starr-media
+#     '';
+#   };
 
   omelette = {
     containers = {
@@ -70,71 +102,50 @@
       ## Jellyfin Plugins Must Be Added Manually ##
       jellyfin = {
         enable = true;
-        cacheDir = "/cache/jellyfin/cache";
-        configDir = "/cache/jellyfin/config";
-        dataDir = "/cache/jellyfin/data";
+        dataDir = "/cache/jellyfin";
+        user = "jellyfin";
+        group = "media";
         mounts = [
-          "/media/static/jellyfin/Anime"
-          "/media/static/jellyfin/Movies"
-          "/media/static/jellyfin/Music"
-          "/media/static/jellyfin/Shows"
+          "/media/static/jellyfin"
         ];
       };
       starr = {
         enable = true;
+        dataDir = "/cache/starr";
+        user = "starr";
+        group = "media";
+        radarr = { enable = true; port = 7878; };
+        sonarr = { enable = true; port = 8989; };
+        lidarr = { enable = true; port = 8686; };
+        prowlarr = { enable = true; port = 9696; };
+        flaresolverr = { enable = true; port = 8191; };
+        seerr = { enable = true; port = 5055; };
         mounts = [
           "/media/static"
         ];
-        GroupID = 990;
-        radarr = {
-          enable = true;
-          dataDir = "/cache/starr/radarr/data";
-          webPort = 7878;
-        };
-        sonarr = {
-          enable = true;
-          dataDir = "/cache/starr/sonarr/data";
-          webPort = 8989;
-        };
-        lidarr = {
-          enable = true;
-          dataDir = "/cache/starr/lidarr/data";
-          webPort = 8686;
-        };
-        prowlarr = {
-          enable = true;
-          dataDir = "/cache/starr/prowlarr/data";
-          webPort = 9696;
-        };
-        flaresolverr = {
-          enable = true;
-          port = 8191;
-        };
-        seerr = {
-          enable = true;
-          configDir = "/cache/starr/seerr/data";
-          webPort = 5055;
-        };
-      };
-      reverse-proxy = {
-        enable = true;
-        cloudflared = {
-          enable = true;
-          token = config.age.secrets.tunnel-token.path;
-        };
       };
       qbittorrent = {
         enable = true;
-        profileDir = "/cache/qbittorrent/profileDir";
+        dataDir = "/cache/qbittorrent/profile";
+        incompleteDir = "/cache/qbittorrent/incomplete";
+        user = "qbittorrent";
+        group = "downloads";
+        webuiPort = 1284;
+        torrentingPort = 62656;
         mounts = [
           "/media/static/qbittorrent"
-          "/cache/qbittorrent/incomplete"
           "/media/backups/qbittorrent/dot-torrents"
         ];
-        webPort = 1284;
+      };
+      reverse-proxy = {
+        enable = false;
+        cloudflared = {
+          enable = false;
+          token = config.age.secrets.tunnel-token.path;
+        };
       };
       restic-server = {
-        enable = true;
+        enable = false;
         dataDir = "/media/backups/restic/backups";
         port = 3967;
         htpasswd = config.age.secrets.restic-htpass.path;
@@ -142,7 +153,7 @@
     };
     services = {
       mpd = {
-        enable = true;
+        enable = false;
         dataDir = "/cache/mpd";
         musicDir = "/media/static/jellyfin/Music";
         port = 2859;
@@ -163,6 +174,7 @@
     5055 # seerr
 
     1284 # qbittorrent
+    62656 # torrenting
 
     3967 # restic-server
 
@@ -170,6 +182,9 @@
     6942 # mpd stream
 
     3923 # copyparty
+  ];
+  networking.firewall.allowedUDPPorts = [
+    62656 # torrenting
   ];
 
 
@@ -198,24 +213,6 @@
     repositoryType = "nix";
     systemAttr = "IdeaPad-L3";
   };
-
-
-
-#   services.ntfy-sh = {
-#     enable = true;
-#
-#     settings = {
-#       base-url = "https://ntfy.hacktheegg.cc";
-#       listen-http = ":80";
-#       behind-proxy = true;
-#     };
-#   };
-  #   security.pam.services.sshd.rules.session.ntfy-login = {
-  #     order = 1500;
-  #     control = "optional";
-  #     modulePath = "${pkgs.pam_exec}/lib/security/pam_exec.so";
-  #     args = "${ntfyLogin}";
-  #   };
 
   boot = {
     supportedFilesystems = [ "zfs" ];
@@ -308,22 +305,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  users.users = {
-    hacktheegg = {
-      isNormalUser = true;
-      extraGroups = [ "wheel" "video" "audio" ]; # Enable ‘sudo’ for the user.
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXh6RiiBaXYWLo69xZS7c9d3DriJI4dVaj/fVlfNWJi nixos host key"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG3G3MXV0lULAAMHHR5vj8rOD+9mc/jAuvbbKOQ/jTrH agenix recovery"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMIxXWWsubBXn6dBMEImmiiIjuBc3Pfa5U68IFxm0ioa hacktheegg-PRIMARY"
-      ];
-      initialPassword = "abc";
-    };
-    root = {
-      initialPassword = "abc";
-    };
-  };
-
   services.openssh = {
     enable = true;
     openFirewall = true;
@@ -331,17 +312,18 @@
       PasswordAuthentication = false;
       PermitRootLogin = "no";
     };
+    hostKeys = [
+      {
+        bits = 4096;
+        path = "/keys/ssh_host_rsa_key";
+        type = "rsa";
+      }
+      {
+        path = "/keys/ssh_host_ed25519_key";
+        type = "ed25519";
+      }
+    ];
   };
-
-  #   services.openssh = {
-  #     enable = true;
-  #     hostKeys = [
-  #       {
-  #         path = "/etc/ssh/ssh_host_ed25519_key";
-  #         type = "ed25519";
-  #       }
-  #     ];
-  #   };
 
   #   age.secrets.copyparty-pass = {
   #     file = ./../Secrets/test-secret.age;

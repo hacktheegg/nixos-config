@@ -7,11 +7,41 @@ in
 {
   options.omelette.containers.qbittorrent = {
     enable = lib.mkEnableOption "Qbittorrent Container";
-    profileDir = lib.mkOption {
+    dataDir = lib.mkOption {
       type = lib.types.str;
       #       default = false;
-      example = "/var/lib/qBittorrent";
-      description = "Qbittorrent Profile Directory";
+      example = "/cache/qBittorrent/profile";
+      description = "Directory for QBittorrent Container";
+    };
+    incompleteDir = lib.mkOption {
+      type = lib.types.str;
+      #       default = false;
+      example = "/cache/qBittorrent/incomplete";
+      description = "Directory for Incomplete Torrents";
+    };
+    user = lib.mkOption {
+      type = lib.types.str;
+      #       default = false;
+      example = "starr";
+      description = "Service User used in the Container";
+    };
+    group = lib.mkOption {
+      type = lib.types.str;
+      #       default = false;
+      example = "media";
+      description = "Service Group used in the Container";
+    };
+    webuiPort = lib.mkOption {
+      type = lib.types.addCheck lib.types.int (x: x >= 0 && x <= 65535);
+      default = 8080;
+      example = 1284;
+      description = "Web port for Qbittorrent.";
+    };
+    torrentingPort = lib.mkOption {
+      type = lib.types.addCheck lib.types.int (x: x >= 0 && x <= 65535);
+      default = 8080;
+      example = 1284;
+      description = "Torrenting port for Qbittorrent.";
     };
     mounts = lib.mkOption {
       type = lib.types.listOf lib.types.str;
@@ -22,25 +52,21 @@ in
       ];
       description = "List of Custom Mounts";
     };
-    webPort = lib.mkOption {
-      type = lib.types.addCheck lib.types.int (x: x >= 0 && x <= 65535);
-      default = 8080;
-      example = 1284;
-      description = "Web port for Qbittorrent.";
-    };
   };
 
   config = lib.mkIf cfg.enable {
-    systemd.tmpfiles.rules = lib.optionals cfg.enable [
-      "d ${cfg.profileDir} 0755 qbittorrent qbittorrent -"
-    ];
     containers.qbittorrent = {
       autoStart = true;
       bindMounts = {
-        profileDir = lib.mkIf cfg.enable {
-          hostPath = cfg.profileDir;
+        dataDir = lib.mkIf cfg.enable {
+          hostPath = cfg.dataDir;
           isReadOnly = false;
-          mountPoint = "${mountpoint}/profile";
+          mountPoint = "${mountpoint}/qbittorrent";
+        };
+        incompleteDir = lib.mkIf cfg.enable {
+          hostPath = cfg.incompleteDir;
+          isReadOnly = false;
+          mountPoint = "${mountpoint}/incomplete";
         };
       }
       // lib.listToAttrs (
@@ -55,13 +81,23 @@ in
       );
 
       config = { ... }: {
+#         systemd.tmpfiles.rules = [
+#           "d ${mountpoint}/qbittorrent/profile 0755 ${cfg.user} ${cfg.group} -"
+#         ];
         system.stateVersion = "25.11";
+
+        systemd.services.prowlarr.serviceConfig = { UMask = "0002"; };
+
         services = {
           qbittorrent = {
             enable = true;
-            profileDir = "${mountpoint}/profile";
+            group = cfg.group;
             openFirewall = true;
-            webuiPort = cfg.webPort;
+            profileDir = "${mountpoint}/qbittorrent";
+            torrentingPort = cfg.torrentingPort;
+            user = cfg.user;
+            webuiPort = cfg.webuiPort;
+
             serverConfig = {
               BitTorrent = {
                 MergeTrackersEnabled = true;
@@ -78,7 +114,7 @@ in
                     CategorySavePathChanged = false;
                     DefaultSavePathChanged = false;
                   };
-                  FinishedTorrentExportDirectory = "/media/backups/qbittorrent/dot-torrents";
+#                   FinishedTorrentExportDirectory = "/media/backups/qbittorrent/dot-torrents";
                   GlobalDLSpeedLimit = 1024;
                   GlobalMaxSeedingMinutes = 129600;
                   GlobalUPSpeedLimit = 4096;
@@ -87,7 +123,7 @@ in
                   ReannounceWhenAddressChanged = true;
                   SeedChokingAlgorithm = "RoundRobin";
                   SuggestMode = true;
-                  TempPath = "/cache/qbittorrent/incomplete";
+                  TempPath = "${mountpoint}/incomplete";
                   TempPathEnabled = true;
                   TorrentContentLayout = "Subfolder";
                   TorrentStopCondition = "MetadataReceived";
@@ -107,8 +143,5 @@ in
         networking.useHostResolvConf = false;
       };
     };
-#     networking.firewall.allowedTCPPorts = [
-#       cfg.webPort
-#     ];
   };
 }
