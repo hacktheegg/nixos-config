@@ -57,6 +57,7 @@ in
   config = lib.mkIf cfg.enable {
     containers.qbittorrent = {
       autoStart = true;
+      privateUsers = "no";
       bindMounts = {
         dataDir = lib.mkIf cfg.enable {
           hostPath = cfg.dataDir;

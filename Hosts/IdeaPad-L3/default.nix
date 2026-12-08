@@ -72,6 +72,9 @@
   ] ++ [
     "d /media/jellyfin 0755 jellyfin media -"
   ] ++ [
+    "d /cache/qbittorrent/profile    0755 qbittorrent downloads -"
+    "d /cache/qbittorrent/incomplete 0755 qbittorrent downloads -"
+  ] ++ [
     "d /media/static/qbittorrent             0755 qbittorrent downloads -"
     "d /media/static/qbittorrent/starr-media 2775 qbittorrent media     -"
   ];
