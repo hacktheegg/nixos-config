@@ -73,7 +73,7 @@
     "d /cache/starr       0755 starr       media     -"
     "d /cache/qbittorrent 0755 qbittorrent downloads -"
   ] ++ [
-    "d /media/jellyfin 0755 jellyfin media -"
+    "d /media/static/jellyfin 0775 jellyfin media -"
   ] ++ [
     "d /cache/qbittorrent/profile    0755 qbittorrent downloads -"
     "d /cache/qbittorrent/incomplete 0755 qbittorrent downloads -"
@@ -105,6 +105,7 @@
       # - https://github.com/n00bcodr/Jellyfin-Enhanced
       # - https://github.com/jyourstone/jellyfin-smartlists-plugin
       # - https://github.com/vosmiic/jellyfin-ani-sync
+      # - https://github.com/IAmParadox27/jellyfin-plugin-custom-tabs
       ## Jellyfin Plugins Must Be Added Manually ##
       jellyfin = {
         enable = true;

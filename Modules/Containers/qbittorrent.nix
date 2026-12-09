@@ -86,8 +86,8 @@ in
 #           "d ${mountpoint}/qbittorrent/profile 0755 ${cfg.user.name} ${cfg.group.name} -"
 #         ];
         users = {
-          users.containerUser = cfg.user;
-          groups.containerGroup = cfg.group;
+          users.${cfg.user.name} = cfg.user;
+          groups.${cfg.group.name} = cfg.group;
         };
         system.stateVersion = "25.11";
 

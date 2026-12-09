@@ -29,9 +29,28 @@ Imparative changes needed:
       # - https://github.com/n00bcodr/Jellyfin-Enhanced
       # - https://github.com/jyourstone/jellyfin-smartlists-plugin
       # - https://github.com/vosmiic/jellyfin-ani-sync
+      # - https://github.com/IAmParadox27/jellyfin-plugin-custom-tabs
       ## Jellyfin Plugins Must Be Added Manually ##
+      
+        - Jellyfin Enhanced
+            - Connect Seerr
+
 - settings: Seerr
-    - 
+    - setup process (Jellyfin)
+    - Add Services (radarr & sonarr)
+- settings: Radarr
+    - setup process
+    - Add Root Folder
+    - Add Download Client
+- settings: Sonarr
+    - setup process
+    - Add Root Folder(s)
+    - Add Download Client(s)
+- settings: Prowlarr
+    - setup process
+    - Add indexers
+    - Add Indexer Proxy
+    - Add 'Apps' (radarr/sonarr)
 
 
 
