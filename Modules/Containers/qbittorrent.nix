@@ -91,7 +91,7 @@ in
         };
         system.stateVersion = "25.11";
 
-        systemd.services.prowlarr.serviceConfig = { UMask = "0002"; };
+        systemd.services.qbittorrent.serviceConfig = { UMask = "0002"; };
 
         services = {
           qbittorrent = {
