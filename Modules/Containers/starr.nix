@@ -171,6 +171,9 @@ in
           seerr.serviceConfig = {
             User = cfg.user.name;
             Group = cfg.group.name;
+            ReadWritePaths = [ # because ProtectSystem=strict
+              "${mountpoint}/starr/seerr"
+            ];
           };
         };
 

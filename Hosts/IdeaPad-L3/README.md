@@ -17,3 +17,23 @@ Filesystems:
     - zmedia/backups - /media/backups
     - zmedia/misc - /media/misc
     - zmedia/static - /media/static
+
+Imparative changes needed:
+- settings: Qbit
+    - Copy .torrrent files to...
+- settings: Jellyfin
+    - setup process
+    - Media Libraries (Movies Shows Music Anime)
+    - plugins 
+      ## Jellyfin Plugins Must Be Added Manually ##
+      # - https://github.com/n00bcodr/Jellyfin-Enhanced
+      # - https://github.com/jyourstone/jellyfin-smartlists-plugin
+      # - https://github.com/vosmiic/jellyfin-ani-sync
+      ## Jellyfin Plugins Must Be Added Manually ##
+- settings: Seerr
+    - 
+
+
+
+
+
