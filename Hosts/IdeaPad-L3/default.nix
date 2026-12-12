@@ -78,8 +78,11 @@
     "d /cache/qbittorrent/profile    0755 qbittorrent downloads -"
     "d /cache/qbittorrent/incomplete 0755 qbittorrent downloads -"
   ] ++ [
-    "d /media/static/qbittorrent             0755 qbittorrent downloads -"
-    "d /media/static/qbittorrent/starr-media 2775 qbittorrent media     -"
+    "d /media/static/qbittorrent               0755 qbittorrent downloads -"
+    "d /media/static/qbittorrent/starr-media   2775 qbittorrent media     -"
+  ] ++ [
+    "d /media/backups/qbittorrent              0755 qbittorrent downloads -"
+    "d /media/backups/qbittorrent/dot-torrents 0755 qbittorrent downloads -"
   ];
 
 #   systemd.services.media-directory-permissions = {
