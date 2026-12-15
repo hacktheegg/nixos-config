@@ -53,7 +53,7 @@ in
             dataDir = "${mountpoint}/data";
             listenAddress = "${toString cfg.port}"; # apparently requires being a string, even when only an int
             htpasswd-file = cfg.htpasswd;
-            appendOnly = true;
+            appendOnly = false;
             privateRepos = false;
           };
         };
