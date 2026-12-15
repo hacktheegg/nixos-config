@@ -148,14 +148,14 @@
         ];
       };
       reverse-proxy = {
-        enable = false;
+        enable = true;
         cloudflared = {
-          enable = false;
+          enable = true;
           token = config.age.secrets.tunnel-token.path;
         };
       };
       restic-server = {
-        enable = false;
+        enable = true;
         dataDir = "/media/backups/restic/backups";
         port = 3967;
         htpasswd = config.age.secrets.restic-htpass.path;
@@ -163,7 +163,7 @@
     };
     services = {
       mpd = {
-        enable = false;
+        enable = true;
         dataDir = "/cache/mpd";
         musicDir = "/media/static/jellyfin/Music";
         port = 2859;
